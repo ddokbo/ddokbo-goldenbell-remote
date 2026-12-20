@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>도전! 골든벨</title><meta name="theme-color" content="#101c35"><link rel="icon" href="assets/favicon.png"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="classroom.css?v=sound-grid"><script defer src="core.js?v=sound-controls"></script><script defer src="stage-audio.js?v=1"></script><script defer src="app.js?v=sound5"></script><link rel="stylesheet" href="/pilot.css"><script defer src="/qr.js"></script><script defer src="/pilot.js?v=sound5"></script></head>
+<body><main id="app"><div class="loading">골든벨을 준비하고 있습니다…</div></main><div id="toast" role="status"></div>
+<dialog id="zoom" aria-label="그림 확대"><button id="closeZoom" aria-label="그림 확대 닫기">닫기 ×</button><img id="zoomImage" alt="확대 그림"><p id="zoomCaption"></p></dialog>
+<dialog id="preview" aria-label="문제 미리보기"><button id="closePreview">미리보기 닫기 ×</button><iframe id="previewFrame" title="실제 진행 화면 미리보기"></iframe></dialog>
+<dialog id="awards" aria-labelledby="awardsTitle">
+  <div class="awardsLights" aria-hidden="true"></div>
+  <div class="goldShower" aria-hidden="true"></div>
+  <header class="awardsHeading">
+    <h1 id="awardsTitle" tabindex="-1"><span id="awardsEvent"></span> 최후의 승자</h1>
+  </header>
+  <nav class="awardsMenu" aria-label="시상식 조작">
+    <button id="awardsMusic" type="button">음악 재생</button>
+    <div class="awardsVolumeControl">
+      <label for="awardsVolume">음량</label>
+      <input id="awardsVolume" type="range" min="0" max="100" step="1" value="15" aria-valuetext="15%">
+      <output id="awardsVolumeValue" for="awardsVolume">15%</output>
+    </div>
+    <button id="awardsFull" type="button">전체 화면</button>
+    <button id="awardsBack" type="button">문제로 돌아가기</button>
+  </nav>
+</dialog>
+<dialog id="bankFileDialog" aria-labelledby="fileDialogTitle" aria-describedby="fileDialogMessage fileDialogDetail fileAudioNotice">
+  <h2 id="fileDialogTitle"></h2>
+  <p id="fileDialogMessage"></p>
+  <p id="fileDialogDetail"></p>
+  <p id="fileAudioNotice" hidden><strong><span aria-hidden="true">⚠️</span> 음원 저작권 주의</strong><br>행사 설정에서 직접 넣은 음원은 ‘내 골든벨 저장하기’로 만든 JSON 파일에 함께 저장됩니다. 음원의 저작권과 이용 조건을 확인할 책임은 음원을 추가·사용하는 분에게 있습니다. 파일을 다른 사람에게 전달할 때는 음원도 함께 공유할 수 있는지 확인해 주세요.</p>
+  <div class="fileDialogActions">
+    <button type="button" id="fileCancel" autofocus>취소</button>
+    <button type="button" id="fileConfirm" class="gold">저장</button>
+  </div>
+</dialog>
+<dialog id="manualFileSave" aria-labelledby="manualSaveTitle" aria-describedby="manualSaveReason">
+  <h2 id="manualSaveTitle">문제 파일 저장 위치 선택</h2>
+  <p id="manualSaveReason"></p>
+  <p>PC에서는 아래 파일명을 마우스 오른쪽 버튼으로 눌러 ‘다른 이름으로 링크 저장’을 선택하세요. 휴대폰에서는 파일명을 길게 눌러 저장 메뉴를 확인하세요.</p>
+  <p><a id="saveFileLink" download></a></p>
+  <form method="dialog" class="fileDialogActions"><button type="submit" autofocus>닫기</button></form>
+</dialog>
+<dialog id="usageGuide" aria-labelledby="usageTitle">
+  <header><h2 id="usageTitle">이용 안내</h2><form method="dialog"><button autofocus>닫기 ×</button></form></header>
+  <div class="guideBody">
+    <section><h3>자료 저장 및 이동</h3>
+      <h4>이 컴퓨터에서 나중에 이어서 편집하려면</h4>
+      <p>문제 편집실에서 <strong class="guideButtonName">임시저장(브라우저에 저장)</strong>을 누르세요. 다음에 같은 컴퓨터의 같은 브라우저에서 웹앱을 열면 이어서 편집할 수 있습니다. 브라우저의 사이트 데이터를 지우면 임시저장한 내용도 지워질 수 있으니, 행사에 사용할 문제는 파일로도 저장해 두세요.</p>
+      <h4>행사장 컴퓨터에서 내 문제를 사용하려면</h4>
+      <p><strong class="guideButtonName">내 골든벨 저장하기</strong>를 눌러 JSON 파일을 보관해 두세요. 행사장 컴퓨터에서 사용할 때에는 이 파일을 USB에 담아 가세요.</p>
+      <p>행사장에서는 웹앱의 문제 편집실에서 <strong class="guideButtonName">내 골든벨 불러오기</strong>를 누르고 USB에 담아 온 파일을 선택하세요. 행사 전에 행사장 컴퓨터에서 인터넷에 접속해 웹앱을 열 수 있는지 확인해 주세요.</p>
+    </section>
+    <section><h3>이용 방법과 조작법</h3>
+      <h4>행사 준비하기</h4><p>첫 화면의 행사명을 클릭하면 원하는 이름으로 바꿀 수 있습니다. 문제 편집실에서는 행사명과 문제, 보기, 정답을 수정할 수 있습니다. 행사장 PC에서는 이 웹앱에서 <strong class="guideButtonName">내 골든벨 불러오기</strong>를 통해 USB에 미리 저장한 JSON 파일을 불러오셔야 합니다.</p>
+      <h4>문제와 정답 공개하기</h4><p><kbd>Enter</kbd> 또는 <kbd>Space</kbd> 키로도 문제공개, 정답공개 등 다음 단계로 진행할 수 있습니다. 문제 공개를 누르면 문제가 나타나고, 정답 공개를 누르면 효과음에 이어 정답이 나타납니다.</p>
+      <h4>원하는 문제로 바로 이동하기</h4><p>퀴즈 진행 중에는 번호 칸을 클릭할 필요 없이 키보드로 원하는 문제 번호를 입력하고 <kbd>Enter</kbd>를 누르세요. 예를 들어 <kbd>1</kbd>, <kbd>2</kbd>를 차례로 누르고 <kbd>Enter</kbd>를 누르면 12번 문제로 바로 이동합니다. 문제를 꼭 순서대로 진행할 필요가 없습니다. 남은 생존 인원에 따라 원하는 문제로 바로 옮겨 가며 퀴즈를 유연하게 진행할 수 있습니다.</p>
+      <h4>다른 문제나 이전 단계로 돌아가기</h4><p>이전 문제와 다음 문제로 문항을 앞뒤로 이동할 수 있습니다. 현재 문항의 앞 단계로 돌아가려면 이전 단계 버튼이나 <kbd>Backspace</kbd> 키를 누르세요.</p>
+      <h4>시상식 열기</h4><p>우승자가 결정되면 어느 문제에서든 <strong class="guideButtonName">시상식 열기</strong>를 누르세요. 축하 음악과 함께 ‘최후의 승자’ 화면이 열립니다. 이 화면을 배경으로 기념사진을 찍거나 <strong class="guideButtonName">음악 멈춤</strong>을 눌러 우승 소감을 들을 수 있습니다. <strong class="guideButtonName">문제로 돌아가기</strong>를 누르면 음악이 멈추고 진행하던 문제로 돌아갑니다.</p>
+    </section>
+    <section><h3>이용 범위 및 저작권</h3>
+      <p>사용자는 제공된 프로그램과 문제 자료를 본인의 수업 및 학교 교육행사에 맞게 수정·사용할 수 있습니다. 이 범위를 벗어나 웹앱 또는 프로그램의 원본이나 수정본을 무단으로 재배포하거나 공개 저장소·커뮤니티에 게시하거나 상업적으로 이용하는 행위는 금지합니다. 제작자의 저작권 표시를 유지해 주세요. 다른 선생님께 소개할 때에는 제작자의 공식 안내·배포 경로를 이용해 주세요.</p>
+      <p>사용자가 직접 추가하거나 교체한 자료는 사용자가 저작권과 이용 조건을 확인해 주세요. 직접 넣은 문제, 사진, 그림, 음원 등의 이용으로 발생하는 저작권 문제는 해당 자료를 추가·사용한 사용자에게 책임이 있습니다.</p>
+      <h4><span aria-hidden="true">⚠️</span> 직접 넣은 음원과 문제 파일 공유</h4><p>행사 설정에서 직접 넣은 음원은 ‘내 골든벨 저장하기’로 만든 JSON 파일에 함께 저장됩니다. 음원의 저작권과 이용 조건을 확인할 책임은 음원을 추가·사용하는 분에게 있습니다. 파일을 다른 사람에게 전달할 때는 음원도 함께 공유할 수 있는지 확인해 주세요.</p>
+    </section>
+    <section><h3>생성형 AI 사용 안내</h3><p>본 웹앱과 웹앱에 사용된 시청각자료는 생성형 AI를 활용해 제작했습니다.</p></section>
+    <small>© 2026 똑보(DDOKBO). All rights reserved.</small>
+  </div>
+</dialog>
+<div id="printArea"></div></body></html>

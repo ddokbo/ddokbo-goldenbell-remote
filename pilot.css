@@ -1,0 +1,44 @@
+.pilotBtn,#pairBox button,.mobilePilot button{border:1px solid #ffffff32;border-radius:13px;background:#21395c;color:white;cursor:pointer;font:700 15px/1.35 system-ui;padding:12px 15px;min-height:46px;box-shadow:none;text-shadow:none;white-space:normal}
+.pilotBtn{position:fixed;right:1.4vw;top:12px;z-index:15;background:#101d38ed;text-decoration:none;color:#ffe59d;border-color:#b69255;font-size:14px;min-height:0;padding:9px 14px}
+#pairBox,.mobilePilot{background:#0b1830;color:#f4f7ff;font:16px/1.55 system-ui;letter-spacing:-.02em}
+#pairBox{width:min(94vw,430px);padding:26px 18px;border:1px solid #d4af68;border-radius:23px;text-align:center;max-height:95dvh;overflow:auto;margin:auto}
+#pairBox::backdrop{background:#040c21bd}
+#pairBox canvas{width:min(220px,36vh);border-radius:8px;display:block;margin:auto}
+#pairBox strong{font-size:34px;letter-spacing:.08em;display:block;color:#ffdc84}
+#pairBox p,#join p{color:#c6d5ec;font-size:14px;line-height:1.7;margin:12px auto}
+#pairBox h2,#remote h1{font-size:24px;margin:6px auto 16px}
+#pairBox button{margin:6px}
+html:has(.mobilePilot),body.mobilePilot{height:auto;overflow:auto;min-width:0;min-height:100dvh;width:100%;display:block;margin:0;background:radial-gradient(ellipse at top,#203b68,transparent 550px),#09162b}
+#remote{max-width:540px;margin:auto;padding:18px 16px 60px;box-sizing:border-box}
+#remote *{box-sizing:border-box}
+#join{margin:6vh auto 0;max-width:380px;text-align:center}
+#join img{display:block;width:74%;margin:0 auto 32px}
+#remote small,#pairBody small{font-weight:700;color:#f6d694;font-size:13px}
+#remote input{background:#fff;color:#102240;border:0;padding:12px;font:16px system-ui;min-width:0;border-radius:12px;width:100%;min-height:46px}
+#remote #digits{font-size:32px;font-weight:800;letter-spacing:.18em;text-align:center;margin:14px auto}
+#join button{width:100%}
+#remote button.yellow,#pairBox button.yellow,#unused[aria-pressed=true]{background:linear-gradient(120deg,#ffe59e,#ffc957);color:#302009;font-weight:800}
+#remote button:disabled{opacity:.55}
+#remote header,.tools,#buttons,#rows button{display:flex;align-items:center;gap:8px}
+#remote header{justify-content:space-between;font-size:20px}
+#remote #end{font-size:13px;padding:7px 12px;min-height:34px}
+#screen{color:#83e4cd;font-size:14px;margin:12px 0;font-weight:700}
+#previewQ{background:#fffcf3;color:#142747;padding:20px;border-radius:20px;overflow-wrap:anywhere;white-space:pre-line}
+#previewQ small{color:#815805}
+#previewQ h2,#remote h2{font-size:19px;line-height:1.5;margin:10px 0 16px}
+#previewQ img{width:100%;max-height:215px;object-fit:contain}
+#previewQ aside{border-radius:12px;padding:13px;background:#dbf4eb;color:#125950;font-weight:800}
+#previewQ p{margin:9px auto;font-size:15px}
+#buttons{flex-wrap:wrap;margin:13px auto 8px}
+.tools button,#buttons button{flex:auto}
+#buttons .yellow{font-size:18px;padding:16px}
+#unused{flex:none}
+#remote details{margin:16px auto;color:#c4d3ed;font-size:14px}
+#rows{margin:12px auto}
+#rows button{width:100%;text-align:left;margin-bottom:8px;background:#142846}
+#rows button.selected{border-color:#f2c567}
+#rows span{flex:1;min-width:0;overflow-wrap:anywhere}
+#rows em{font-size:13px;color:#93dfcd;display:block;font-style:normal;margin-top:5px}
+#rows b{width:26px;color:#f6d694}
+#rows small{font-size:11px}
+@media print{.pilotBtn{display:none}}
